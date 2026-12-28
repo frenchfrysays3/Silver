@@ -21,7 +21,13 @@ import net.minecraft.world.item.ShovelItem;
 import net.minecraft.world.item.SwordItem;
 
 public class ModItems {
+    public static final Item RAW_SILVER = registerItem("raw_silver",
+            new Item(new FabricItemSettings()));
+
     public static final Item SILVER_INGOT = registerItem("silver_ingot",
+            new Item(new FabricItemSettings()));
+
+    public static final Item SILVER_NUGGET = registerItem("silver_nugget",
             new Item(new FabricItemSettings()));
 
     public static final Item SILVER_SWORD = registerItem("silver_sword",
@@ -56,8 +62,11 @@ public class ModItems {
             .title(Component.translatable("itemGroup.silver.silver_tab"))
             .displayItems((parameters, output) -> {
                 output.accept(ModBlocks.SILVER_ORE);
+                output.accept(ModBlocks.RAW_SILVER_BLOCK);
                 output.accept(ModBlocks.SILVER_BLOCK);
+                output.accept(RAW_SILVER);
                 output.accept(SILVER_INGOT);
+                output.accept(SILVER_NUGGET);
                 output.accept(SILVER_SWORD);
                 output.accept(SILVER_PICKAXE);
                 output.accept(SILVER_AXE);
@@ -76,7 +85,9 @@ public class ModItems {
 
     public static void registerModItems() {
         ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.INGREDIENTS).register(entries -> {
+            entries.accept(RAW_SILVER);
             entries.accept(SILVER_INGOT);
+            entries.accept(SILVER_NUGGET);
         });
         ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.COMBAT).register(entries -> {
             entries.accept(SILVER_SWORD);
