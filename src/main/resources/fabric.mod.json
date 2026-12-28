@@ -1,0 +1,28 @@
+{
+	"schemaVersion": 1,
+	"id": "silver",
+	"version": "${version}",
+	"name": "Silver",
+	"description": "This is an example description! Tell everyone what your mod is about!",
+	"authors": [
+		"frenchfrysays"
+	],
+	"contact": {
+		"homepage": "https://fabricmc.net/",
+		"sources": "https://github.com/FabricMC/fabric-example-mod"
+	},
+	"license": "GPL-3.0-or-later",
+	"icon": "assets/silver/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.lucasfry.silver.Silver"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~1.19.4",
+		"java": ">=17",
+		"fabric-api": "*"
+	}
+}
