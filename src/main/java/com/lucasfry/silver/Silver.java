@@ -51,6 +51,10 @@ public class Silver {
                     output.accept(ModItems.SILVER_AXE.get());
                     output.accept(ModItems.SILVER_SHOVEL.get());
                     output.accept(ModItems.SILVER_HOE.get());
+                    output.accept(ModItems.SILVER_BOOTS.get());
+                    output.accept(ModItems.SILVER_LEGGINGS.get());
+                    output.accept(ModItems.SILVER_CHESTPLATE.get());
+                    output.accept(ModItems.SILVER_HELMET.get());
                 })
         );
     }
@@ -68,6 +72,10 @@ public class Silver {
         if (event.getTab() == CreativeModeTabs.COMBAT) {
             event.accept(ModItems.SILVER_SWORD);
             event.accept(ModItems.SILVER_AXE);
+            event.accept(ModItems.SILVER_HELMET);
+            event.accept(ModItems.SILVER_CHESTPLATE);
+            event.accept(ModItems.SILVER_LEGGINGS);
+            event.accept(ModItems.SILVER_BOOTS);
         }
         if (event.getTab() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
             event.accept(ModItems.SILVER_PICKAXE);

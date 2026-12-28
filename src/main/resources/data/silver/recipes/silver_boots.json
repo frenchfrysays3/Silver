@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": ["X X","X X"],
+  "key": {
+    "X": {
+      "item": "silver:silver_ingot"
+    }
+  },
+  "result": {
+    "item": "silver:silver_boots"
+  }
+}
