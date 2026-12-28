@@ -3,7 +3,11 @@ package com.lucasfry.silver;
 import com.lucasfry.silver.registry.ModBlocks;
 import com.lucasfry.silver.registry.ModItems;
 import com.mojang.logging.LogUtils;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.CreativeModeTabEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
@@ -16,6 +20,7 @@ import org.slf4j.Logger;
 public class Silver {
     public static final String MODID = "silver";
     private static final Logger LOGGER = LogUtils.getLogger();
+    public static CreativeModeTab SILVER_TAB;
 
     public Silver(FMLJavaModLoadingContext context) {
         IEventBus modEventBus = context.getModEventBus();
@@ -24,12 +29,30 @@ public class Silver {
         ModBlocks.register(modEventBus);
 
         modEventBus.addListener(this::commonSetup);
+        modEventBus.addListener(this::registerCreativeTabs);
         modEventBus.addListener(this::addCreative);
         MinecraftForge.EVENT_BUS.register(this);
     }
 
     private void commonSetup(final FMLCommonSetupEvent event) {
         LOGGER.info("Silver mod loaded!");
+    }
+
+    private void registerCreativeTabs(CreativeModeTabEvent.Register event) {
+        SILVER_TAB = event.registerCreativeModeTab(new ResourceLocation(MODID, "silver_tab"), builder -> builder
+                .icon(() -> new ItemStack(ModItems.SILVER_INGOT.get()))
+                .title(Component.translatable("itemGroup.silver.silver_tab"))
+                .displayItems((parameters, output) -> {
+                    output.accept(ModBlocks.SILVER_ORE.get());
+                    output.accept(ModBlocks.SILVER_BLOCK.get());
+                    output.accept(ModItems.SILVER_INGOT.get());
+                    output.accept(ModItems.SILVER_SWORD.get());
+                    output.accept(ModItems.SILVER_PICKAXE.get());
+                    output.accept(ModItems.SILVER_AXE.get());
+                    output.accept(ModItems.SILVER_SHOVEL.get());
+                    output.accept(ModItems.SILVER_HOE.get());
+                })
+        );
     }
 
     private void addCreative(CreativeModeTabEvent.BuildContents event) {
@@ -41,6 +64,16 @@ public class Silver {
         }
         if (event.getTab() == CreativeModeTabs.NATURAL_BLOCKS) {
             event.accept(ModBlocks.SILVER_ORE);
+        }
+        if (event.getTab() == CreativeModeTabs.COMBAT) {
+            event.accept(ModItems.SILVER_SWORD);
+            event.accept(ModItems.SILVER_AXE);
+        }
+        if (event.getTab() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
+            event.accept(ModItems.SILVER_PICKAXE);
+            event.accept(ModItems.SILVER_AXE);
+            event.accept(ModItems.SILVER_SHOVEL);
+            event.accept(ModItems.SILVER_HOE);
         }
     }
 }

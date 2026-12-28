@@ -1,5 +1,11 @@
 {
     "item.silver.silver_ingot": "Silver Ingot",
     "block.silver.silver_block": "Block of Silver",
-    "block.silver.silver_ore": "Silver Ore"
+    "block.silver.silver_ore": "Silver Ore",
+    "itemGroup.silver.silver_tab": "Frenchfrysays's Silver Mod",
+    "item.silver.silver_sword": "Silver Sword",
+    "item.silver.silver_pickaxe": "Silver Pickaxe",
+    "item.silver.silver_axe": "Silver Axe",
+    "item.silver.silver_shovel": "Silver Shovel",
+    "item.silver.silver_hoe": "Silver Hoe"
 }
