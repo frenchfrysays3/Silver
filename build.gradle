@@ -38,7 +38,7 @@ java {
 }
 
 jar {
-	archiveFileName = "${rootProject.name}-${project.version}-fabric-${project.minecraft_version}.jar"
+	archiveFileName = "${rootProject.name}-v${project.version}-fabric-${project.minecraft_version}.jar"
 
 	def projectName = project.name
 	inputs.property "projectName", projectName
@@ -49,7 +49,7 @@ jar {
 }
 
 remapJar {
-	archiveFileName = "${rootProject.name}-${project.version}-fabric-${project.minecraft_version}.jar"
+	archiveFileName = "${rootProject.name}-v${project.version}-fabric-${project.minecraft_version}.jar"
 }
 
 publishing {
