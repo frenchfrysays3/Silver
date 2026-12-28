@@ -1,1 +1,8 @@
-{ "replace": false, "values": [ "silver:silver_block", "silver:silver_ore" ] }
+{
+  "replace": false,
+  "values": [
+    "silver:silver_block",
+    "silver:raw_silver_block",
+    "silver:silver_ore"
+  ]
+}

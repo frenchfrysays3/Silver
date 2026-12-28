@@ -44,30 +44,36 @@ public class Silver {
                 .title(Component.translatable("itemGroup.silver.silver_tab"))
                 .displayItems((parameters, output) -> {
                     output.accept(ModBlocks.SILVER_ORE.get());
+                    output.accept(ModBlocks.RAW_SILVER_BLOCK.get());
                     output.accept(ModBlocks.SILVER_BLOCK.get());
+                    output.accept(ModItems.RAW_SILVER.get());
                     output.accept(ModItems.SILVER_INGOT.get());
+                    output.accept(ModItems.SILVER_NUGGET.get());
                     output.accept(ModItems.SILVER_SWORD.get());
                     output.accept(ModItems.SILVER_PICKAXE.get());
                     output.accept(ModItems.SILVER_AXE.get());
                     output.accept(ModItems.SILVER_SHOVEL.get());
                     output.accept(ModItems.SILVER_HOE.get());
-                    output.accept(ModItems.SILVER_BOOTS.get());
-                    output.accept(ModItems.SILVER_LEGGINGS.get());
-                    output.accept(ModItems.SILVER_CHESTPLATE.get());
                     output.accept(ModItems.SILVER_HELMET.get());
+                    output.accept(ModItems.SILVER_CHESTPLATE.get());
+                    output.accept(ModItems.SILVER_LEGGINGS.get());
+                    output.accept(ModItems.SILVER_BOOTS.get());
                 })
         );
     }
 
     private void addCreative(CreativeModeTabEvent.BuildContents event) {
         if (event.getTab() == CreativeModeTabs.INGREDIENTS) {
+            event.accept(ModItems.RAW_SILVER);
             event.accept(ModItems.SILVER_INGOT);
+            event.accept(ModItems.SILVER_NUGGET);
         }
         if (event.getTab() == CreativeModeTabs.BUILDING_BLOCKS) {
             event.accept(ModBlocks.SILVER_BLOCK);
         }
         if (event.getTab() == CreativeModeTabs.NATURAL_BLOCKS) {
             event.accept(ModBlocks.SILVER_ORE);
+            event.accept(ModBlocks.RAW_SILVER_BLOCK);
         }
         if (event.getTab() == CreativeModeTabs.COMBAT) {
             event.accept(ModItems.SILVER_SWORD);
